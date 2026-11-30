@@ -193,7 +193,7 @@ jobs:
               f.write(before + new_section)
           PYEOF
           chmod +x gradlew
-          ./gradlew build --no-daemon > /tmp/build.log 2>&1
+          ./gradlew :26.3:build --no-daemon --no-configuration-cache > /tmp/build.log 2>&1
           BUILD_OK=$?
           if [ "$BUILD_OK" -eq 0 ]; then
             CHECK2="$MARKER: Compiles"
